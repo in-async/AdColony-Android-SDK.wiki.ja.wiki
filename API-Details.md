@@ -9,10 +9,10 @@
 [AdColonyNativeAdMutedListener Interface Reference](API-Details#adcolonynativeadmutedlistener-interface-reference)
 
 ==     
-###AdColony Class Reference###
-####Configuring AdColony####
+###AdColony クラス リファレンス###
+####AdColony の設定####
 [`configure( activity:Activity, client_options:String, app_id:String, zone_ids:String...)`](API-Details#wiki-configure-activity-activity-string-client_options-string-app_id-string-zone_ids-)
-####Other AdColony Utilities####
+####そのほかの AdColony ユーティリティ####
 [`setDeviceID( id:String )`](API-Details#wiki-setdeviceid-string-id-)<br>
 [`setCustomID( id:String )`](API-Details#wiki-setcustomid-string-id-)<br>
 [`getDeviceID() : String`](API-Details#wiki-getdeviceid)<br>
@@ -29,176 +29,178 @@
 [`getRemainingV4VCForZone( zone_id:String ) : int`](API-Details#getremainingv4vcforzone-string-zone_id-)<br>
 [`notifyIAPComplete( product_id:String, trans_id:String, currency_code:String, price:double )`](API-Details#wiki-notifyiapcomplete-string-product_id-string-trans_id-string-currency_code-double-price-)<br>
 
-###Class Methods###
+###クラス メソッド###
 
 ####configure( Activity activity, String client_options, String app_id, String... zone_ids )####
-Configures AdColony specifically for your app; required for usage of the rest of the API. Please ensure that this method is only called once.
+あなたのアプリケーションに明に AdColony を設定します; 残りの API を使用する為に必要です。このメソッドは一度だけ呼び出される事を保証して下さい。
 ```java
 static public void configure( Activity activity,String client_options, String app_id, String... zone_ids )
 ```
 **Parameters**
 * *activity*
-  * Your Activity context (i.e. 'this').
+  * Activity コンテキスト (i.e. 'this').
 * *client_options*
-  * A String containing your app version, and the origin store (example: “version:1.1,store:google”). Please note that if you are integrating into an Amazon app you will need to replace 'google' with 'amazon' in the client_options String.
+  * アプリケーションのバージョンと、オリジンストアを含む文字列 (example: “version:1.1,store:google”)。もし Amazon アプリケーションに統合するのなら、client_options 文字列中の 'google' を 'amazon' に置換する必要があるでしょう。
 * *app_id*  
-  * The AdColony app ID for your app. This can be created and retrieved at the [Control Panel](http://clients.adcolony.com).  
+  * AdColony アプリケーション ID。[コントロールパネル](http://clients.adcolony.com) で生成、取得できます。
 * *zone_ids*  
-  * Any number ( >= 1 ) of AdColony zone ID strings (an array of Strings is also acceptable). AdColony zone IDs can be created and retrieved at the [Control Panel](http://clients.adcolony.com). If null or inaccurate, your app will be unable to play ads and AdColony will only provide limited reporting and install tracking functionality.<br>
-  * **NOTE: This is a zone specific key, and is different than your application's V4VC Secret Key. Your V4VC Secret Key should not be included in your configure call.**  
+  * AdColony ゾーン ID 文字列で、1 以上の任意の番号（文字列の配列も許容）。AdColony ゾーン ID は [コントロールパネル](http://clients.adcolony.com) で生成、取得できます。null または不正確の場合、アプリケーションは広告を再生する事ができず、AdColony は限られたレポートの提供とトラッキング機能をインストールするのみです。<br>
+  * **NOTE: これはゾーンの特定のキーであり、アプリケーションの V4VC Secret Key とは異なります。V4VC Secret Key は configure 呼び出しに含まれるべきではありません。**  
 
 **Discussion**  
-This method should be the first AdColony related call in your code, with the exception of [setDeviceID](API-Details#setdeviceid-string-id-) and [setCustomID](API-Details#setcustomid-string-id-). This method returns immediately; any long-running work such as network connections are performed in the background. AdColony does not begin preparing ads for display or performing reporting until after it is configured by your app.
+このメソッドは、[setDeviceID](API-Details#setdeviceid-string-id-) と [setCustomID](API-Details#setcustomid-string-id-) を除いて、コード中で最初の AdColony 関連呼び出しである必要があります。このメソッドは直ちに返ります; ネットワーク接続のような長時間実行される作業はバックグラウンドで実行されます。AdColony はアプリケーションで構成されるまでは、広告表示の準備やレポートの実行を始めません。
 
 ---
 ####setDeviceID( String id )####
-Specifies the string identifier to use throughout the app instead of the automatically generated ID.
+自動的に生成された ID の代わりにアプリケーション全体で使用する文字列の識別子を指定します。
 ```java
 static public void setDeviceID( String id )
 ```
 **Parameters**   
 * *id*  
-  * The String identifier to use.  
+  * 使用する文字列の識別子。
 
 **Discussion**  
+[getDeviceID](API-Details#getdeviceid) の呼び出しも新しい ID を返します。AdColony.configure() の前に呼ぶ必要があります。**Note: あなた自身のデバイス ID を設定する事は、完全にオプションです。**
 Calls to [getDeviceID](API-Details#getdeviceid) will return this new ID as well. Must be called before AdColony.configure(). **Note: setting your own device ID is completely optional.**
 
 ---
 ####setCustomID( String id )####
-Sets a custom ID String that is passed through to server-­side V4VC callbacks
+サーバ側 V4VC コールバックに渡される、カスタム ID 文字列を設定します。
 ```java
 static public void setCustomID( String id )
 ```
 **Parameters**   
 * *id*  
-  * The String identifier to use.  
+  * 使用する文字列の識別子。
 
 **Discussion**  
-The custom ID String is passed through as “&custom_id=...” and can be used at your discretion. Must be called before AdColony.configure().
+カスタム ID 文字列は“&custom_id=...”として渡され、あなたの裁量で使用できます。AdColony.configure() の前に呼ぶ必要があります。
 
 ---
 ####getDeviceID()####
-Returns a globally unique identifier tied to the current installation of an app.
+アプリケーションの現在のインストールに関連付けられているグローバルに一意な識別子を返します。
 ```java
 static public String getDeviceID()
 ```
 **Discussion**  
-While an appropriate ID is generated automatically when the app is installed, you can also use [setDeviceID](API-Details#setdeviceid-string-id-) to set an ID of your choosing.
+アプリケーションがインストールされている場合、適切な ID が自動的に生成されます。また選択した ID を設定する為に [setDeviceID](API-Details#setdeviceid-string-id-) を使用する事もできます。
 
 ---
 ####getCustomID()####
-Returns the String previously passed into [setCustomID](API-Details#setcustomid-string-id-)
+以前に [setCustomID](API-Details#setcustomid-string-id-) に渡された文字列を返します。
 ```java
 static public String getCustomID()
 ```
 **Discussion**  
-Returns an empty String if no custom ID is set.
+カスタム ID が設定されていなければ、空の文字列を返します。
 
 ---
 ####addV4VCListener( AdColonyV4VCListener listener )####
-Registers a listener to be notified about V4VC results.
+V4VC の結果に関する通知を受けるリスナーを登録します。
 ```java
 static public void addV4VCListener( AdColonyV4VCListener listener )
 ```
 **Parameters**   
 * *listener*  
-  * The AdColonyV4VCListener to be added.
+  * 追加される AdColonyV4VCListener
 
 **Discussion**  
-Further discussion on how to implement a V4VCListener can be found [here](API-Details#adcolonyv4vclistener-interface-reference)
+V4VCListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyv4vclistener-interface-reference) にあります。
 
 ---
 ####removeV4VCListener( AdColonyV4VCListener listener )####
-AdColony stops sending V4VC results to the specified listener.
+AdColony は、V4VC の結果を指定したリスナーへ送出する事を停止します。
 ```java
 static public void removeV4VCListener( AdColonyV4VCListener listener )
 ```
 **Parameters**   
 * *listener*  
-  * The AdColonyV4VCListener to remove.
+  * 削除する AdColonyV4VCListener。
 
 **Discussion**  
-Further discussion on how to implement a V4VCListener can be found [here](API-Details#adcolonyv4vclistener-interface-reference)
+V4VCListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyv4vclistener-interface-reference) にあります。
 
 ---
 ####addAdAvailabilityListener( AdColonyAdAvailabilityListener listener )####
+ゾーンの広告の可用性に関する変更が通知されるリスナーを登録します。
 Registers a listener to be notified changes in a zone's ad availability.
 ```java
 static public void addAdAvailabilityListener( AdColonyAdAvailabilityListener listener )
 ```
 **Parameters**   
 * *listener*  
-  * The AdColonyAdAvailabilityListener to be added.
+  * 追加された AdColonyAdAvailabilityListener。
 
 **Discussion**  
-Further discussion on how to implement an AdAvailabilityListener can be found [here](API-Details#adcolonyadavailabilitylistener-interface-reference)
+AdAvailabilityListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyadavailabilitylistener-interface-reference) にあります。
 
 ---
 ####removeAdAvailabilityListener( AdColonyAdAvailabilityListener listener )####
-AdColony will stop alerting this listener when ads become available or unavailable for a given zone.
+AdColony は、特定のゾーンにおいて有効または無効になった際の、このリスナーへの警告を停止します。
 ```java
 static public void removeAdAvailabilityListener( AdColonyAdAvailabilityListener listener )
 ```
 **Parameters**   
 * *listener*  
-  * The AdColonyAdAvailabilityListener to remove.
+  * 削除する AdColonyAdAvailabilityListener
 
 **Discussion**  
-Further discussion on how to implement an AdAvailabilityListener can be found [here](API-Details#adcolonyadavailabilitylistener-interface-reference)
+AdAvailabilityListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyadavailabilitylistener-interface-reference) にあります。
 
 ---
 ####isTablet()####
-Returns "true" when run on Android tablets.
+Android タブレット上で実行されている場合に "true" を返します。
 ```java
 static public boolean isTablet()
 ```
 
 ---
 ####pause()####
-Call this method from your Activity’s onPause() method.
+Activity の onPause() メソッドからこのメソッドを呼びます。
 ```java
 static public void pause()
 ```
 
 ---
 ####resume( Activity activity )####
-Call this method from your Activity’s onResume() method.
+Activity の onResume() メソッドからこのメソッドを呼びます。
 ```java
 static public void resume(Activity activity)
 ```
 **Parameters**   
 * *activity*  
-  * Your Activity reference.
+  * Activity の参照。
 
 ---
 ####statusForZone( String zone_id )####
-Returns a String that represents the state of the passed in zone id.
+渡されたゾーン ID の状態を表す文字列を返します。
 ```java
 static public String statusForZone(String zone_id)
 ```
 **Parameters**
 * *zone_id*
-  * The zone id you wish to retrieve the status of.
+  * 状態を受け取りたいゾーン ID。
 
 **Returns**
-* "invalid" - You've entered an incorrect zone id, or have not included this zone id in your configure call.
-* "unknown" - You have not configured AdColony.
-* "off"     - The zone is disabled.
-* "loading" - The zone is enabled, but does not have any ads available to be played at this point.
-* "active"  - The zone is enabled and has ads ready to be played.
+* "invalid" - 不適切なゾーン ID を入力したか、このゾーン ID が configure 呼び出しに含まれていません。
+* "unknown" - AdColony を構成していません。
+* "off"     - ゾーンは無効です。
+* "loading" - ゾーンは有効ですが、この時点で再生可能な任意の広告がありません。
+* "active"  - ゾーンは有効で、広告を再生する準備ができています。
 
 ---
 ####cancelVideo()####
-Cancels the video ad, returning control to your application.
+動画広告をキャンセルし、アプリケーションに制御を戻します。
 ```java
 static public void cancelVideo()
 ```
 **Discussion**<br>
-A video cancelled using this method will not count as a completed video view.
+このメソッドを使用してキャンセルされた動画は、動画再生が完了していないとしてカウントされません。
 
 ---
 ####getRemainingV4VCForZone( String zone_id )####
-Returns the number of remaining possible daily V4VC video views for the given zone.
+指定されたゾーンにおける、日別の V4VC 動画再生可能な残り回数を返します。
 ``` java
 static public int getRemainingV4VCForZone( String zone_id )
 ```

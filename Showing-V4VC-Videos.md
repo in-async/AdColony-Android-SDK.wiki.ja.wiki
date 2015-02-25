@@ -1,22 +1,23 @@
-AdColony V4VC (Videos-for-Virtual-Currency) is a system built on top of our [[interstitial ads|Showing Interstitial Videos]] that allows you to reward your app's users with the app's virtual currency upon completion of an ad. AdColony V4VC does not keep track of your users' currency balances for you; it provides notifications to you when a user needs to be credited with a reward.<br><br>
+AdColony V4VC (Videos-for-Virtual-Currency) は [[interstitial ads|Showing Interstitial Videos]] の上に構築された、広告完了時に仮想通貨をアプリケーションユーザに与える事を可能にするシステムです。
+AdColony V4VC はユーザーの通貨残高を保持しません。あなたに通知を提供するのは、ユーザーが報酬で高い評価を得る必要がある時です。<br><br>
 [Basics](Showing-V4VC-Videos#wiki-basics)<br>
 [Advanced Usage](Showing-V4VC-Videos#wiki-advanced-usage)
 ###Basics###
-####Step 1: Configure AdColony####
-First, make sure you have imported the AdColony library:
+####Step 1: AdColony のコンフィグ####
+まず初めに、AdColony ライブラリがインポートされている事を確認します:
 ```java
 import com.jirbo.adcolony.*;
 ```
-Next, in your **main Activity's** onCreate method, call configure like so:
+次に、**main Activity** の onCreate メソッドで、こんな風に configure を呼びます:
 ```java
 AdColony.configure(this, client_options, app_id, zone_ids);
 ```
-Replace client_options with your client options String (e.g. "version:2.1,store:google" - see [[API Details]] for more information on this) and app_id/zone_ids with your app and zone ids gathered from the [Control Panel](http://clients.adcolony.com) (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help). Make sure the zone you are using to create your AdColonyV4VCAd object is V4VC enabled.<br><br>
-**Note:** you should only ever call configure **once** and make sure it is done in your **main Activity's** onCreate method. It is important that the Activity referenced by the first configure parameter is not destroyed throughout your application's life-cycle.
+client_options をあなたの client options 文字列（e.g. "version:2.1,store:google" - より詳しい情報は [[API Details]] を参照）で、app_id/zone_ids を [コントロールパネル](http://clients.adcolony.com) から収集したあなたのアプリケーション ID 及びゾーン ID で置換します（"[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" は助けとなるので参照して下さい）。AdColonyV4VCAd オブジェクトを作成する為に使用するゾーンにおいて V4VC が有効になっている事を確認して下さい。<br><br>
+**Note:** configure は**一度だけ**呼ぶべきです。**main Activity** の onCreate メソッド内で呼ばれている事を確認して下さい。configure の第一パラメータで参照されるアクティビティは、アプリケーションのライフサイクルにおいて破棄されない、という事が重要です。
 
 ===
-####Step 2: Pause and Resume####
-Override each of your Activities' onPause() and onResume() methods to call corresponding AdColony methods as follows:
+####Step 2: Pause と Resume####
+次のようにアクティビティの onPuase() と onResume() メソッドをそれぞれオーバーライドして、対応する AdColony のメソッドを呼びます:
 ```java
 public void onPause() 
 {
@@ -32,8 +33,8 @@ public void onResume()
 ```
 
 ===
-####Step 3: Create AdColonyV4VCAd Object and Call Show####
-To show an AdColony V4VC video advertisement, create an AdColonyV4VCAd object and call show on it as follows:
+####Step 3: AdColonyV4VCAd オブジェクトを作成し、Show を呼びます####
+AdColony V4VC 動画広告を表示する為、次のように AdColonyV4VCAd オブジェクトを作成し show を呼びます:
 ```java
 AdColonyV4VCAd ad = new AdColonyV4VCAd(v4vc_zone_id);
 ad.show();
@@ -44,8 +45,8 @@ AdColonyV4VCAd ad = new AdColonyV4VCAd();
 ad.show();
 ```
 
-Where v4vc_zone_id is a String matching your V4VC enabled zone gathered from the dashboard/included in your configure call.<br><br>
-**Note:** this is a minimal example, please see below and make note of the [[API Details]] page or below for more advanced usage.
+v4vc_zone_id は V4VC が有効なゾーンに一致する文字列で、ダッシュボードから収集され、configure 呼び出しに含まれています。<br><br>
+**Note:** これは最小限の例ですので、以下を参照し、より高度な使い方の為に [[API Details]] ページや以下を心に留めておいて下さい。
 
 ===
 ###Advanced Usage###
@@ -53,7 +54,7 @@ Where v4vc_zone_id is a String matching your V4VC enabled zone gathered from the
 [Pre and Post-Popups](Showing-V4VC-Videos#wiki-pre-and-post-popups)<br>
 [Server-Side Rewards](Showing-V4VC-Videos#wiki-server-side-rewards)
 ####AdColonyV4VCListener####
-After a V4VC video plays AdColony will inform your app of the results. Note that a single AdColonyV4VCListener  should only be added once throughout your application's life cycle. Create a class or AdColonyV4VCListener object that implements the AdColonyV4VCListener interface and add the listener to AdColony immediately after calling configure:
+V4VC 動画を再生した後、AdColony はアプリケーションにその結果を通知します。単一の AdColonyV4VCListener が、アプリケーションのライフサイクルを通して一度だけ追加されるべきだという事に注意して下さい。AdColonyV4VCListener インターフェースを実装したクラスやオブジェクトを作成し、configure の呼び出し後すぐに AdColony にそのリスナーを追加して下さい:
 ```java
 AdColonyV4VCListener listener = new AdColonyV4VCListener()
 {
@@ -71,18 +72,18 @@ AdColony.addV4VCListener(listener);
 ```
 ===
 ####Pre and Post-Popups####
-AdColony offers pre and post-popup dialogs that alert the user of your application with a confirmation and/or results message as appropriate.<br><br>
-To use only pre-popups, your show method call would look like this:
+AdColony は Pre-Popup と Post-Popup のダイアログを、アプリケーションユーザーに適切な確認及び/または結果メッセージを使用して警告する為に、提供します。<br><br>
+Pre-Popup のみ使用するには、show メソッドの呼び出しは次のようにして下さい:
 ```java
 AdColonyV4VCAd ad = new AdColonyV4VCAd(v4vc_zone_id).withConfirmationDialog();
 ad.show();
 ```
-To use only post-popups, your show method call would look like this:
+Post-Popup のみ使用するには、show メソッドの呼び出しは次のようにして下さい:
 ```java
 AdColonyV4VCAd ad = new AdColonyV4VCAd(v4vc_zone_id).withResultsDialog();
 ad.show();
 ```
-And the following would be your show method call if you want to use both dialogs:
+そして次のような show メソッドの呼び出しにすれば、どちらのダイアログも使用できます:
 ```java
 AdColonyV4VCAd ad = new AdColonyV4VCAd(v4vc_zone_id).withConfirmationDialog().withResultsDialog();
 ad.show();
@@ -90,22 +91,22 @@ ad.show();
 
 ===
 ####Server-Side Rewards####
-To provide security for your virtual currency economy, AdColony issues callbacks which use message hashing for security directly to your servers that handle your virtual currency. In order to reward your users with the virtual currency rewarded by AdColony, you should create a callback URL on your game’s server system. AdColony will pass URL parameters to your game’s server via this URL, which are then used to update a user’s virtual currency balance in your system. <br><br>
-In AdColony we have an option to enable client­-side handling of virtual currency. Please note that use of this option is not advised because there is no way to create a secure client-­side virtual currency system. While we do our best to obfuscate our client­-side system, it is not possible to ensure its security. If you are unable to use a server to manage your virtual currency system, contact support@adcolony.com for usage guidelines.
+仮想通貨経済にセキュリティを提供する為に、AdColony は、メッセージハッシュ化をセキュリティの為に使用するコールバックを、直接仮想通貨を処理するサーバーに出します。AdColony によって仮想通貨が与えられたユーザーに報酬を与える為に、ゲームサーバーシステム上にコールバック URL を作成すべきです。AdColony は URL パラメータをあなたのゲームサーバーに、この URL を経て渡します。これはその際に、システム中のユーザーの仮想通貨残高を更新する為に使用されます。<br><br>
+AdColony には、仮想通貨のクライアント側処理を有効にするオプションがあります。次の事に注意して下さい。このオプションの使用はお勧めしません。セキュアなクライアント側仮想通貨システムを構築する方法がない為です。私たちがクライアント側システムを不鮮明にするようベストを尽くすとしても、セキュリティを確保する事は不可能です。もし仮想通貨システムを管理する為にサーバーを使用できない場合、使用方法のガイドラインについて、support@adcolony.com に問い合わせて下さい。
 ####Step 1####
-You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
+サーバー上に AdColony コールバックを受け取る為の URL を作成しなければなりません。このコールバック URL はサーバーに到達する為のどのような認証も要求してはいけません。この URL を選択したら、それを[コントロールパネル](http://clients.adcolony.com) の動画ゾーン設定ページに入力する必要があります。
 
 ===
 ####Step 2####
-You must make your URL respond appropriately to the AdColony callback. The format of the URL that AdColony will call is as follows, where brackets indicate strings that will vary based on your application and the details of the transaction:<br><br>
+URL が AdColony コールバックに適切に応答するようにしなければいけません。AdColony が呼び出す URL の形式は次の通りです。角かっこは、アプリケーションとトランザクションの詳細に基づく可変の文字列である事を示します:<br><br>
 
 [http://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[USER_ID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]<br><br>
 
-Note that open_udid, udid, odin1, and mac_sha1 will always be empty on Android. If your application provides a custom ID to AdColony, you will need to add “&custom_id=[CUSTOM_ID]” to the end your zone’s callback URL or it will not be provided to your server. You will also need to append the custom ID to the end of your test string before hashing and checking against your verifier.<br><br>
+open_udid、udid、odin1 そして mac_sha1 は Android では常に空になる事に注意して下さい。もしアプリケーションがカスタム ID を AdColony に提供するのなら、“&custom_id=[CUSTOM_ID]”をゾーンのコールバック URL の末尾に追加する必要があるか、またはサーバーに提供させません。またカスタム ID をテスト文字列の末尾に追加する必要もあるでしょう。ハッシュ化とベリファイアのチェックの前にです。<br><br>
 
-It is not necessary to use PHP for your callback URL. You can use any server side language that supports an MD5 hash check to respond to URL requests on your server.<br><br>
+あなたのコールバック URL の為に PHP を使う必要ありません。どのようなサーバサイド言語でも、サーバーへの URL リクエストに応答する為に MD5 ハッシュチェックをサポートしていれば使用できます。<br><br>
 
-For your convenience, the following PHP with MySQL sample code illustrates how to access the URL parameters, perform an MD5 hash check, check for duplicate transactions, and how to respond appropriately from the URL:
+あなたの利便性の為、次の MySQL を使った PHP のサンプルコードを例に、URL パラメータへのアクセス、MD5 ハッシュチェックの実行、重複トランザクションのチェック、そして URL からの適切な応答の方法を説明します:
 ```php
 <?php
 
@@ -158,7 +159,7 @@ For your convenience, the following PHP with MySQL sample code illustrates how t
 
 ?>
 ```
-The MySQL database table referenced by the previous PHP sample can be created using the following code:
+上記の PHP サンプルによって参照される MySQL データベーステーブルは、次のコードを使用して作成できます:
 ```mysql
 CREATE TABLE `AdColony_Transactions` (
 `id` bigint(20) NOT NULL default '0',
@@ -168,17 +169,18 @@ CREATE TABLE `AdColony_Transactions` (
 PRIMARY KEY (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 ```
-To prevent duplicate transactions, you must make a record of the id of every transaction received, and check each incoming transaction id against that record after verifying the parameters. If a transaction is a duplicate, there is no need to reward the user, and you should return a success condition.<br><br>
-After checking for duplicate transactions, you should reward your user the specified amount of the specified type of currency.
+トランザクションの重複を防止する為には、受信するトランザクション毎の ID の記録を作成し、パラメータの検証の後に入ってくるトランザクション ID 毎に記録と照らし合わせなければなりません。もしトランザクションが重複したら、そのユーザーには報酬が必要がないので、成功状態を返す必要があります。<br><br>
+重複トランザクションをチェックした後は、ユーザーに指定された通貨型の指定された額を報酬として与える必要があります。
 
 ===
 ####Step 3####
-You must ensure your server's response is appropriate based on the result of the transaction:<br>
+サーバーの応答が、トランザクションの結果に基づいて適切である事を保証する必要があります:<br>
 * "vc_success"
+  * トランザクションは完了しました。コールバックが受信され、ユーザーがクレジットされてた場合にこれを返します。
   * Transaction finished. Return this when the callback is received and user credited.
 * "vc_decline" or "vc_noreward"
-  * Transaction finished. Return this when the uid is not valid or the security check is not passed.
-* Anything else
-  * AdColony will periodically retry to contact your server with this transaction. This should only be used in the case of some error.
+  * トランザクションは完了しました。uid が無効、またはセキュリティチェックをパスしなかった場合にこれを返します。
+* それ以外
+  * AdColony はこのトランザクションでサーバーに問い合わせる為に、定期的にリトライします。これはいくつかのエラーケースでのみ使用すべきです。
 
-**Note:** The only acceptable reasons to not reward a transaction are if the uid was invalid, the security check did not pass, or the transaction was a duplicate which was already rewarded.
+**Note:** トランザクションをリワードしない唯一の許容可能な理由は、uid が無効のためセキュリティチェックをパスしなかった場合や、トランザクションが既に報酬を与えていて重複した場合です。

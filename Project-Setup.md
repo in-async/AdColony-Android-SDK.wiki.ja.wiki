@@ -1,29 +1,29 @@
-There are 3 quick steps that must be taken prior to integrating AdColony video ads into your source code:
-####Step 1: Insert Library####
-* Place adcolony.jar in your project’s "libs" folder.
-* Place the armeabi folder into your project's "libs" folder.
-  * Both the adcolony.jar library and armeabi folder can be found in the distribution's "Library" folder.
+次の 3つのクイックステップは、AdColony の動画広告をソースコードに埋め込む前すべき事です:
+####Step 1: ライブラリを挿入します####
+* adcolony.jar をプロジェクトの "libs" フォルダに配置。
+* armeabi フォルダをプロジェクトの "libs" フォルダに配置。
+  * adcolony.jar ライブラリと armeabi フォルダの両方が、ディストリビューションの "Library" フォルダにあります。
 
 ===   
-####Step 2: Edit Manifest####
-Ensure the following 3 permissions are set in your project's "AndroidManifest.xml":<br><br>
+####Step 2: マニフェストを編集します####
+次の 3つのパーミッションがプロジェクトの "AndroidManifest.xml" に設定される事を確認する:<br><br>
 1. INTERNET<br>
 2. WRITE_EXTERNAL_STORAGE<br>
 3. ACCESS_NETWORK_STATE<br>
 4. VIBRATE<br>
 
-You can do this by pasting the following lines before the \<application...> tag:
+\<application...> タグの前に次の数行を貼り付ける事によって、これを行う事ができます:
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> 
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> 
 <uses-permission android:name="android.permission.VIBRATE" />
 ```
-In order for our Dynamic End Cards to perform optimally, please enable hardware acceleration by adding the following line to your application tag in your manifest:<br>
+動的なエンドカードを至適に実行する為に、次の行をマニフェストの application タグに追加してハードウェアアクセラレーションを有効にして下さい:<br>
 ```xml
 android:hardwareAccelerated="true"
 ```
-Next, copy and paste the following three activity definitions just before the end application tag near the bottom:
+次に、次の 3つのアクティビティ定義を \</application> タグの直前にコピペして下さい。
 ```xml
 <activity android:name="com.jirbo.adcolony.AdColonyOverlay"
 android:configChanges="keyboardHidden|orientation|screenSize"
@@ -37,8 +37,9 @@ android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 android:configChanges="keyboardHidden|orientation|screenSize"
 android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 ```
-**Note:** if your application targets below API 13, you will likely need to remove screenSize from the configChanges property of the above activity tags.
+**Note:** アプリケーションが API 13 より低いものをターゲットとする場合、上記の activity タグの configChanges プロパティ から screenSize を除去する必要があります。
 
 ===
-####Step 3: Gather Information From Your AdColony Account####
-Log in to the AdColony [Control Panel](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Videos]] and [[Showing V4VC Videos]]).
+####Step 3: AdColony アカウントから情報を収集します####
+AdColony [コントロールパネル](http://clients.adcolony.com) にログインし、記載されている指示に従ってウェブサイト上でアプリケーションと必要なゾーンを作成します（"[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)"は助けとなるので参照して下さい）。
+そうして、統合の為にアプリケーション ID と対応するゾーン ID を取得します（[[Showing Interstitial Videos]] 及び [[Showing V4VC Videos]] を参照）。

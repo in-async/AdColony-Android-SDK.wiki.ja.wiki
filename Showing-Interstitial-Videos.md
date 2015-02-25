@@ -1,22 +1,23 @@
+AdColony インターステーシャル広告は、動画広告のすぐ後にエンドカードが続きます。
 AdColony interstitial ads are a video ad immediately followed by an end-card.
 
 ###Instructions###
-Once you've performed the required [[Project Setup]], you can display an AdColony interstitial ad in your app in 3 easy steps:
-####Step 1: Configure AdColony####
-First, make sure you have imported the AdColony library:
+必要な [[Project Setup]] を一度実行してしまえば、3つの簡単なステップで AdColony インターステーシャル広告をアプリケーションに表示できます:
+####Step 1: AdColony をコンフィグします####
+まず初めに、AdColony ライブラリをインポートしている事を確認して下さい。
 ```java
 import com.jirbo.adcolony.*;
 ```
-Next, in your **main Activity's** onCreate method, call configure like so:
+次に、**main Activity** の onCreate メソッド内で、こんな風に configure を呼びます:
 ```java
 AdColony.configure(this, client_options, app_id, zone_ids);
 ```
-Replace client_options with your client options String (e.g. "version:2.1,store:google" - see [[API Details]] for more information on this) and app_id/zone_ids with your app and zone ids gathered from the [Control Panel](http://clients.adcolony.com) (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help).<br><br>
-**Note:** you should only ever call configure **once** and make sure it is done in your **main Activity's** onCreate method.
+client_options をあなたの client options 文字列（e.g. "version:2.1,store:google" - より詳しい情報は [[API Details]] を参照）で、app_id/zone_ids を [コントロールパネル](http://clients.adcolony.com) から収集したあなたのアプリケーション ID 及びゾーン ID で置換します（"[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" は助けとなるので参照して下さい）。<br><br>
+**Note:** configure は**一度だけ**呼ぶべきです。**main Activity** の onCreate メソッド内で呼ばれている事を確認して下さい。
 
 ===
-####Step 2: Pause and Resume####
-Override each of your Activities' onPause() and onResume() methods to call corresponding AdColony methods as follows:
+####Step 2: Pause と Resume####
+次のようにアクティビティの onPuase() と onResume() メソッドをそれぞれオーバーライドして、対応する AdColony のメソッドを呼びます:
 ```java
 public void onPause() 
 {
@@ -32,8 +33,8 @@ public void onResume()
 ```
 
 ===
-####Step 3: Create AdColonyVideoAd Object and Call Show####
-To show an AdColony interstitial video advertisement, create an AdColonyVideoAd object and call show on it as follows:
+####Step 3: AdColonyVideoAd オブジェクトを作成し、Show を呼びます####
+AdColony インターステーシャル動画広告を表示する為、次のように AdColonyVideoAd オブジェクトを作成し show を呼びます:
 ```java
 AdColonyVideoAd ad = new AdColonyVideoAd(zone_id);
 ad.show();
@@ -44,5 +45,5 @@ AdColonyVideoAd ad = new AdColonyVideoAd();
 ad.show();
 ```
 
-Where zone_id is a String matching a specific zone gathered from the dashboard and included in your configure call.<br><br>
-**Note:** this is a minimal example, please make note of the [[API Details]] page for more advanced usage.
+zone_id は 特定のゾーンに一致する文字列で、ダッシュボードから収集され、configure 呼び出しに含まれています。<br><br>
+**Note:** これは最小限の例ですので、より高度な使い方の為に [[API Details]] ページを心に留めておいて下さい。
