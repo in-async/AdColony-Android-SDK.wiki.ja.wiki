@@ -1,12 +1,12 @@
-[AdColony Class Reference](API-Details#wiki-adcolony-class-reference)<br>
-[AdColonyVideoAd Class Reference](API-Details#wiki-adcolonyvideoad-class-reference)<br> 
-[AdColonyV4VCAd Class Reference](API-Details#wiki-adcolonyv4vcad-class-reference)<br>
-[AdColonyNativeAdView Class Reference](API-Details#adcolonynativeadview-class-reference)<br>
-[AdColonyAdListener Interface Reference](API-Details#wiki-adcolonyadlistener-interface-reference)<br>
-[AdColonyV4VCListener Interface Reference](API-Details#wiki-adcolonyv4vclistener-interface-reference)<br>
-[AdColonyAdAvailabilityListener Interface Reference](API-Details#wiki-adcolonyadavailabilitylistener-interface-reference)<br>
-[AdColonyNativeAdListener Interface Reference](API-Details#adcolonynativeadlistener-interface-reference)<br>
-[AdColonyNativeAdMutedListener Interface Reference](API-Details#adcolonynativeadmutedlistener-interface-reference)
+[AdColony クラス リファレンス](API-Details#wiki-adcolony-クラス-リファレンス)<br>
+[AdColonyVideoAd クラス リファレンス](API-Details#wiki-adcolonyvideoad-クラス-リファレンス)<br> 
+[AdColonyV4VCAd クラス リファレンス](API-Details#wiki-adcolonyv4vcad-クラス-リファレンス)<br>
+[AdColonyNativeAdView クラス リファレンス](API-Details#adcolonynativeadview-クラス-リファレンス)<br>
+[AdColonyAdListener インターフェース リファレンス](API-Details#wiki-adcolonyadlistener-インターフェース-リファレンス)<br>
+[AdColonyV4VCListener インターフェース リファレンス](API-Details#wiki-adcolonyv4vclistener-インターフェース-リファレンス)<br>
+[AdColonyAdAvailabilityListener インターフェース リファレンス](API-Details#wiki-adcolonyadavailabilitylistener-インターフェース-リファレンス)<br>
+[AdColonyNativeAdListener インターフェース リファレンス](API-Details#adcolonynativeadlistener-インターフェース-リファレンス)<br>
+[AdColonyNativeAdMutedListener インターフェース リファレンス](API-Details#adcolonynativeadmutedlistener-インターフェース-リファレンス)
 
 ==     
 ###AdColony クラス リファレンス###
@@ -36,7 +36,7 @@
 ```java
 static public void configure( Activity activity,String client_options, String app_id, String... zone_ids )
 ```
-**Parameters**
+**パラメータ**
 * *activity*
   * Activity コンテキスト (i.e. 'this').
 * *client_options*
@@ -56,7 +56,7 @@ static public void configure( Activity activity,String client_options, String ap
 ```java
 static public void setDeviceID( String id )
 ```
-**Parameters**   
+**パラメータ**   
 * *id*  
   * 使用する文字列の識別子。
 
@@ -70,7 +70,7 @@ Calls to [getDeviceID](API-Details#getdeviceid) will return this new ID as well.
 ```java
 static public void setCustomID( String id )
 ```
-**Parameters**   
+**パラメータ**   
 * *id*  
   * 使用する文字列の識別子。
 
@@ -101,12 +101,12 @@ V4VC の結果に関する通知を受けるリスナーを登録します。
 ```java
 static public void addV4VCListener( AdColonyV4VCListener listener )
 ```
-**Parameters**   
+**パラメータ**   
 * *listener*  
   * 追加される AdColonyV4VCListener
 
 **Discussion**  
-V4VCListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyv4vclistener-interface-reference) にあります。
+V4VCListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyv4vclistener-インターフェース-リファレンス) にあります。
 
 ---
 ####removeV4VCListener( AdColonyV4VCListener listener )####
@@ -114,12 +114,12 @@ AdColony は、V4VC の結果を指定したリスナーへ送出する事を停
 ```java
 static public void removeV4VCListener( AdColonyV4VCListener listener )
 ```
-**Parameters**   
+**パラメータ**   
 * *listener*  
   * 削除する AdColonyV4VCListener。
 
 **Discussion**  
-V4VCListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyv4vclistener-interface-reference) にあります。
+V4VCListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyv4vclistener-インターフェース-リファレンス) にあります。
 
 ---
 ####addAdAvailabilityListener( AdColonyAdAvailabilityListener listener )####
@@ -128,12 +128,12 @@ Registers a listener to be notified changes in a zone's ad availability.
 ```java
 static public void addAdAvailabilityListener( AdColonyAdAvailabilityListener listener )
 ```
-**Parameters**   
+**パラメータ**   
 * *listener*  
   * 追加された AdColonyAdAvailabilityListener。
 
 **Discussion**  
-AdAvailabilityListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyadavailabilitylistener-interface-reference) にあります。
+AdAvailabilityListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyadavailabilitylistener-インターフェース-リファレンス) にあります。
 
 ---
 ####removeAdAvailabilityListener( AdColonyAdAvailabilityListener listener )####
@@ -141,12 +141,12 @@ AdColony は、特定のゾーンにおいて有効または無効になった�
 ```java
 static public void removeAdAvailabilityListener( AdColonyAdAvailabilityListener listener )
 ```
-**Parameters**   
+**パラメータ**   
 * *listener*  
   * 削除する AdColonyAdAvailabilityListener
 
 **Discussion**  
-AdAvailabilityListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyadavailabilitylistener-interface-reference) にあります。
+AdAvailabilityListener を実装する方法についての更なる議論が [ここ](API-Details#adcolonyadavailabilitylistener-インターフェース-リファレンス) にあります。
 
 ---
 ####isTablet()####
@@ -168,7 +168,7 @@ Activity の onResume() メソッドからこのメソッドを呼びます。
 ```java
 static public void resume(Activity activity)
 ```
-**Parameters**   
+**パラメータ**   
 * *activity*  
   * Activity の参照。
 
@@ -178,7 +178,7 @@ static public void resume(Activity activity)
 ```java
 static public String statusForZone(String zone_id)
 ```
-**Parameters**
+**パラメータ**
 * *zone_id*
   * 状態を受け取りたいゾーン ID。
 
@@ -214,19 +214,19 @@ AdColony に通知する為にこのメソッドを使用します。このメ�
 **Discussion**<br>
 currency_code と price は任意です - product_id と transaction_id のみを含むシグネチャを持つ２番目のメソッドがあります。
 
-###AdColonyVideoAd Class Reference###
+###AdColonyVideoAd クラス リファレンス###
 **Note:**
-このセクション(minus the constructors)は AdColonyVideoAd と AdColonyV4VCAd の両オブジェクトに適用されます。AdColonyV4VCAd オブジェクトに固有の情報は、[こちら](API-Details#wiki-adcolonyv4vcad-class-reference)をご覧下さい。
-####Creating an AdColonyVideoAd Object####
+このセクション(minus the constructors)は AdColonyVideoAd と AdColonyV4VCAd の両オブジェクトに適用されます。AdColonyV4VCAd オブジェクトに固有の情報は、[こちら](API-Details#wiki-adcolonyv4vcad-クラス-リファレンス)をご覧下さい。
+####AdColonyVideoAd オブジェクトの作成####
 [`AdColonyVideoAd()`](API-Details#wiki-adcolonyvideoad)<br>
 [`AdColonyVideoAd( zone_id:String )`](API-Details#wiki-adcolonyvideoad-string-zone_id-)<br>
-####Interacting With an AdColonyVideoAd Object####
+####AdColonyVideoAd オブジェクトとの対話####
 [`withListener( listener:AdColonyAdListener ) : AdColonyVideoAd`](API-Details#wiki-withlistener-adcolonyadlistener-listener-)<br>
 [`isReady() : boolean`](API-Details#wiki-isready)<br>
 [`show()`](API-Details#wiki-show)<br>
 [`getAvailableViews() : int`](API-Details#wiki-getavailableviews)
 
-###Instance Methods###
+###インスタンス メソッド###
 
 ####AdColonyVideoAd()####
 最初の利用可能なゾーンから再生される動画広告を作成します。
@@ -242,7 +242,7 @@ public AdColonyVideoAd()
 ```java
 public AdColonyVideoAd( String zone_id )
 ```
-**Parameters**   
+**パラメータ**   
 * *zone_id*  
   * AdColonyVideoAd が動画を再生する際に希望するゾーン。
 
@@ -255,9 +255,9 @@ public AdColonyVideoAd( String zone_id )
 ```java
 public AdColonyVideoAd withListener( AdColonyAdListener listener )
 ```
-**Parameters**   
+**パラメータ**   
 * *listener*  
-  * [AdColonyAdListener](API-Details#adcolonyadlistener-interface-reference) が使用されます。
+  * [AdColonyAdListener](API-Details#adcolonyadlistener-インターフェース-リファレンス) が使用されます。
 
 ---
 ####isReady()####
@@ -289,13 +289,13 @@ public int getAvailableViews()
 
 
 
-###AdColonyV4VCAd Class Reference###
+###AdColonyV4VCAd クラス リファレンス###
 **Note:**
 AdColonyV4VCAd オブジェクトは、以下を追加した [AdColonyVideoAd objects](API-Details#wiki-interacting-with-an-adcolonyvideoad-object) と同様に対話可能です:
-####Creating an AdColonyV4VCAd Object####
+####AdColonyV4VCAd オブジェクトの作成####
 [`AdColonyV4VCAd()`](API-Details#wiki-adcolonyv4vcad)<br>
 [`AdColonyV4VCAd( zone_id:String )`](API-Details#wiki-adcolonyv4vcad-string-zone_id-)<br>
-####Interacting With an AdColonyV4VCAd Object####
+####AdColonyV4VCAd オブジェクトとの対話####
 [`withConfirmationDialog() : AdColonyV4VCAd`](API-Details#wiki-withconfirmationdialog)<br>
 [`withResultsDialog() : AdColonyV4VCAd`](API-Details#wiki-withresultsdialog)<br>
 [`getRewardName() : String`](API-Details#wiki-getrewardname)<br>
@@ -303,7 +303,7 @@ AdColonyV4VCAd オブジェクトは、以下を追加した [AdColonyVideoAd ob
 [`getViewsPerReward() : int`](API-Details#wiki-getviewsperreward)<br>
 [`getRemainingViewsUntilReward() : int`](API-Details#wiki-getremainingviewsuntilreward)
 
-###Instance Methods###
+###インスタンス メソッド###
 
 ####AdColonyV4VCAd()####
 最初の利用可能なゾーンから再生する V4VC 広告を作成します。
@@ -319,7 +319,7 @@ public AdColonyV4VCAd()
 ```java
 public AdColonyV4VCAd( String zone_id )
 ```
-**Parameters**   
+**パラメータ**   
 * *zone_id*  
   * AdColonyV4VCAd が動画を再生する際に希望するゾーン。
 
@@ -387,10 +387,10 @@ public int getRemainingViewsUntilReward()
 正常な広告設定のダウンロードが完了していない場合、このメソッドが返す値は無効でしょう ([configure](API-Details#configure-activity-activity-string-client_options-string-app_id-string-zone_ids-)がトリガー)。
 
 
-###AdColonyNativeAdView Class Reference###
-####Creating an AdColonyNativeAdView Object####
+###AdColonyNativeAdView クラス リファレンス###
+####AdColonyNativeAdView オブジェクトの作成####
 [`AdColonyNativeAdView( activity:Activity, zone_id:String, width:int )`](API-Details#wiki-adcolonynativeadview-activity-activity-string-zone_id-int-width-)<br>
-####Interacting With an AdColonyNativeAdView Object####
+####AdColonyNativeAdView オブジェクトとの対話####
 [`isReady() : boolean`](API-Details#isready-1)<br>
 [`prepareForListView()`](API-Details#prepareforlistview)<br>
 [`getNativeAdWidth() : int`](API-Details#wiki-getnativeadwidth)<br>
@@ -410,7 +410,7 @@ public int getRemainingViewsUntilReward()
 [`withListener( listener:AdColonyNativeAdListener ) : AdColonyNativeAdView`](API-Details#wiki-withlistener-adcolonynativeadlistener-listener-)<br>
 [`withMutedListener( listener:AdColonyNativeAdMutedListener ) : AdColonyNativeAdView`](API-Details#wiki-withmutedlistener-adcolonynativeadmutedlistener-listener-)
 
-###Methods###
+###メソッド###
 ####isReady()####
 作成した広告が再生とメタデータのクエリを準備していたら true を返します。false の場合、[destroy()](API-Details#wiki-destroy)を呼んで、広告ユニットの構築を中止すべきです。
 ```java
@@ -444,7 +444,7 @@ public int getNativeAdHeight()
 ```java
 public void setOverlayButtonColor( int color )
 ```
-**Parameters**
+**パラメータ**
 * *color*
   * ボタンに設定したい色。
 
@@ -458,7 +458,7 @@ public void setOverlayButtonColor( int color )
 public void setOverlayButtonTextColor( int color )
 ```
 
-**Parameters**
+**パラメータ**
 * *color*
   * ボタンテキストに設定したい色。
 
@@ -472,7 +472,7 @@ public void setOverlayButtonTextColor( int color )
 public void setOverlayButtonTypeface( Typeface tf, int style )
 ```
 
-**Parameters**
+**パラメータ**
 * *tf*
   * オーバーレイボタンに設定したい書体オブジェクト。
 * *style*
@@ -485,7 +485,7 @@ public void setOverlayButtonTypeface( Typeface tf, int style )
 public void setMuted( boolean muted )
 ```
 
-**Parameters**
+**パラメータ**
 * *muted*
   * 広告ユニットのボリュームをミュートまたはミュート解除したいという事を表す boolean。
 
@@ -496,7 +496,7 @@ public void setMuted( boolean muted )
 public void setVolume( float volume )
 ```
 
-**Parameters**
+**パラメータ**
 * *volume*
   * 広告ユニットに望まれるボリュームを表す、0（ミュート）から 1（フルボリューム）の float。
 
@@ -563,32 +563,32 @@ public void destroy()
 
 ---
 ####withListener( AdColonyNativeAdListener listener )####
-開始/終了をコールバックでアラートする [AdColonyNativeAdListener](API-Details#adcolonynativeadlistener-interface-reference) を登録します。
+開始/終了をコールバックでアラートする [AdColonyNativeAdListener](API-Details#adcolonynativeadlistener-インターフェース-リファレンス) を登録します。
 ```java
 public void withListener( AdColonyNativeAdListener listener )
 ```
 
-**Parameters**
+**パラメータ**
 * *listener*
   * 登録したい AdColonyNativeAdListener オブジェクト。
 
 ---
 ####withMutedListener( AdColonyNativeAdMutedListener listener )####
-ミュート/ミュート解除をコールバックでアラートする [AdColonyNativeAdMutedListener](API-Details#adcolonynativeadmutedlistener-interface-reference) を登録します。
+ミュート/ミュート解除をコールバックでアラートする [AdColonyNativeAdMutedListener](API-Details#adcolonynativeadmutedlistener-インターフェース-リファレンス) を登録します。
 ```java
 public void withMutedListener( AdColonyNativeAdMutedListener listener )
 ```
 
-**Parameters**
+**パラメータ**
 * *listener*
   * 登録したい AdColonyNativeAdMutedListener オブジェクト。
 
 
-###AdColonyAdListener Interface Reference###
-####Implement the Following####
+###AdColonyAdListener インターフェース リファレンス###
+####下記の実装####
 [`onAdColonyAdStarted( ad:AdColonyAd )`](API-Details#wiki-onadcolonyadstarted-adcolonyad-ad-)<br>
 [`onAdColonyAdAttemptFinished( ad:AdColonyAd )`](API-Details#wiki-onadcolonyadattemptfinished-adcolonyad-ad-)<br>
-####Invoke on Returned AdColonyAd Object####
+####返された AdColonyAd オブジェクトの呼び出し####
 [`shown() : boolean`](API-Details#wiki-shown)<br>
 [`notShown() : boolean`](API-Details#wiki-notshown)<br>
 [`canceled() : boolean`](API-Details#wiki-canceled)<br>
@@ -598,13 +598,13 @@ public void withMutedListener( AdColonyNativeAdMutedListener listener )
 [`iapEngagementType() : AdColonyIAPEngagement`](API-Details#wiki-iapengagementtype)<br>
 [`iapProductID() : String`](API-Details#wiki-iapproductid)
 
-###Methods###
+###メソッド###
 ####onAdColonyAdStarted( AdColonyAd ad )####
 リスナーに実装されたこのメソッドは、広告の再生開始時に呼ばれます。
 ```java
 public void onAdColonyAdStarted( AdColonyAd ad )
 ```
-**Parameters**   
+**パラメータ**   
 * *ad*  
   * 再生開始した広告。
 
@@ -617,7 +617,7 @@ public void onAdColonyAdStarted( AdColonyAd ad )
 ```java
 public void onAdColonyAdAttemptFinished( AdColonyAd ad )
 ```
-**Parameters**   
+**パラメータ**   
 * *ad*  
   * 再生が完了した（または再生の試みが終了した）広告。
 
@@ -692,20 +692,20 @@ public String iapProductID()
 ```
 
 
-###AdColonyV4VCListener Interface Reference###
-####Implement the Following####
+###AdColonyV4VCListener インターフェース リファレンス###
+####下記の実装####
 [`onAdColonyV4VCReward( reward:AdColonyV4VCReward )`](API-Details#wiki-onadcolonyv4vcreward-adcolonyv4vcreward-reward-)<br>
-####Invoke on Returned AdColonyV4VCReward Object####
+####返された AdColonyV4VCReward オブジェクトの呼び出し####
 [`success() : boolean`](API-Details#wiki-success)<br>
 [`name() : String`](API-Details#wiki-name)<br>
 [`amount() : int`](API-Details#wiki-amount)<br>
-###Methods###
+###メソッド###
 ####onAdColonyV4VCReward( AdColonyV4VCReward reward )####
 This method, when implemented, is called when a V4VC reward is attempted given you have added it to the list of AdColonyV4VCListeners ([see here](API-Details#wiki-addv4vclistener-adcolonyv4vclistener-listener-)).
 ```java
 public void onAdColonyV4VCReward( AdColonyV4VCReward reward)
 ```
-**Parameters**   
+**パラメータ**   
 * *reward*  
   * 完了した V4VC リワードイベントの詳細を含む、AdColonyV4VCReward オブジェクト。
 
@@ -735,16 +735,16 @@ public int amount()
 
 
 
-###AdColonyAdAvailabilityListener Interface Reference###
-####Implement the Following####
+###AdColonyAdAvailabilityListener インターフェース リファレンス###
+####下記の実装####
 [`onAdColonyAdAvailabilityChange( available:boolean, zone_id:String )`](API-Details#wiki-onadcolonyadavailabilitychange-boolean-available-string-zone_id-)<br>
-###Methods###
+###メソッド###
 ####onAdColonyAdAvailabilityChange( boolean available, String zone_id )####
 このメソッドは、広告のゾーンに関する可用性が変化した際に呼ばれます（有効から無効、または無効から有効のどちらかで）。
 ```java
 public void onAdColonyAdAvailabilityChange(boolean available, String zone_id)
 ```
-**Parameters**   
+**パラメータ**   
 * *available*  
   * 広告が現在有効（true）か、または無効（false）かを表す boolean。
 * *zone_id*
@@ -754,17 +754,17 @@ public void onAdColonyAdAvailabilityChange(boolean available, String zone_id)
 このリスナーの使用例を SDK ビルドディストリビューションに含まれるデモアプリで参照できます。
 
 
-###AdColonyNativeAdListener Interface Reference###
-####Implement the Following####
+###AdColonyNativeAdListener インターフェース リファレンス###
+####下記の実装####
 [`onAdColonyNativeAdStarted( expanded:boolean, ad:AdColonyNativeAdView )`](API-Details#wiki-onadcolonynativeadstarted-boolean-expanded-adcolonynativeadview-ad-)<br>
 [`onAdColonyNativeAdFinished( expanded:boolean, ad:AdColonyNativeAdView )`](API-Details#wiki-onadcolonynativeadfinished-boolean-expanded-adcolonynativeadview-ad-)<br>
-###Methods###
+###メソッド###
 ####onAdColonyNativeAdStarted( boolean expanded, AdColonyNativeAdView ad )####
 このメソッドは、ネイティブ広告体験が始まった時に呼ばれます。
 ```java
 public void onAdColonyNativeAdStarted( boolean expanded, AdColonyNativeAdView ad )
 ```
-**Parameters**
+**パラメータ**
 * *expanded*
   * 件のネイティブ広告が（フルスクリーンモードで）展開されているかどうかを表す boolean。
 * *ad*
@@ -779,7 +779,7 @@ public void onAdColonyNativeAdStarted( boolean expanded, AdColonyNativeAdView ad
 ```java
 public void onAdColonyNativeAdFinished( boolean expanded, AdColonyNativeAdView ad )
 ```
-**Parameters**
+**パラメータ**
 * *expanded*
   * 件のネイティブ広告が（フルスクリーンモードで）展開されているかどうかを表す boolean。
 * *ad*
@@ -789,16 +789,16 @@ public void onAdColonyNativeAdFinished( boolean expanded, AdColonyNativeAdView a
 このリスナーの使用例を、ディストリビューションに含まれる AdColonyInstantFeedAdsDemo プロジェクトで参照できます。
 
 
-###AdColonyNativeAdMutedListener Interface Reference###
-####Implement the Following####
+###AdColonyNativeAdMutedListener インターフェース リファレンス###
+####下記の実装####
 [`onAdColonyNativeAdMuted( ad:AdColonyNativeAdView, muted:boolean )`](API-Details#onadcolonynativeadmuted-adcolonynativeadview-ad-boolean-muted-)<br>
-###Methods###
+###メソッド###
 ####onAdColonyNativeAdMuted( AdColonyNativeAdView ad, boolean muted )####
 このメソッドは、アプリケーションユーザがネイティブ広告ユニットの右上のボリュームボタンでミュートまたはミュート解除した際に呼ばれます。
 ```java
 public void onAdColonyNativeAdMuted( AdColonyNativeAdView ad, boolean muted )
 ```
-**Parameters**
+**パラメータ**
 * *ad*
   * ミュートまたはミュート解除されている AdColonyNativeAdView オブジェクト。
 * *muted*
