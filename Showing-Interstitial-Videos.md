@@ -1,8 +1,8 @@
-AdColony インターステーシャル広告は、動画広告のすぐ後にエンドカードが続きます。
+AdColony インタースティシャル広告は、動画広告のすぐ後にエンドカードが続きます。
 AdColony interstitial ads are a video ad immediately followed by an end-card.
 
 ###Instructions###
-必要な [[Project Setup]] を一度実行してしまえば、3つの簡単なステップで AdColony インターステーシャル広告をアプリケーションに表示できます:
+必要な [[Project Setup]] を一度実行してしまえば、3つの簡単なステップで AdColony インタースティシャル広告をアプリケーションに表示できます:
 ####Step 1: AdColony をコンフィグします####
 まず初めに、AdColony ライブラリをインポートしている事を確認して下さい。
 ```java
@@ -34,7 +34,7 @@ public void onResume()
 
 ===
 ####Step 3: AdColonyVideoAd オブジェクトを作成し、Show を呼びます####
-AdColony インターステーシャル動画広告を表示する為、次のように AdColonyVideoAd オブジェクトを作成し show を呼びます:
+AdColony インタースティシャル動画広告を表示する為、次のように AdColonyVideoAd オブジェクトを作成し show を呼びます:
 ```java
 AdColonyVideoAd ad = new AdColonyVideoAd(zone_id);
 ad.show();
